@@ -15,5 +15,5 @@ def calculate_order_total(
         raise ValueError("tax_rate must be non-negative")
 
     discount_amount = subtotal * (discount_percent / 100.0)
-    discounted_subtotal = subtotal + discount_amount
+    discounted_subtotal = subtotal - discount_amount
     return round(discounted_subtotal * (1.0 + tax_rate), 2)
