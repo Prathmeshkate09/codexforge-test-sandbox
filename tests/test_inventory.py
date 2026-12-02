@@ -1,7 +1,7 @@
 import pytest
 
-from orders.inventory import reserve_items
 from orders.formatter import format_receipt_line
+from orders.inventory import reserve_items
 
 
 def test_reserve_items_reduces_available_count() -> None:
