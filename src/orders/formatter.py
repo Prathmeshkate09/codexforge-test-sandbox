@@ -15,3 +15,13 @@ def format_receipt_line(sku: str, quantity: int, unit_price: float, currency: st
 
     total = quantity * unit_price
     return f"{sku} x{quantity} = {format_currency(total, currency)}"
+
+
+def format_order_summary(order_id: str, total: float, currency: str = "USD") -> str:
+    """Format a summary line for an order."""
+    if not order_id:
+        raise ValueError("order_id cannot be empty")
+    if total < 0:
+        raise ValueError("total cannot be negative")
+
+    return f"Order {order_id}: {format_currency(total, currency)}"
